@@ -21,7 +21,7 @@ export function ProductForm({ categories, initialData }: { categories: any[], in
   try { if (initialData?.images) { const imgs = JSON.parse(initialData.images); if (imgs.length > 0) initialImage = imgs[0]; } } catch {}
   const [image, setImage] = useState(initialImage);
   
-  let initialSpecs = [];
+  let initialSpecs: { key: string; value: string }[] = [];
   try { 
     if (initialData?.specs) { 
       const sp = JSON.parse(initialData.specs);
@@ -30,7 +30,7 @@ export function ProductForm({ categories, initialData }: { categories: any[], in
   } catch {}
   const [specs, setSpecs] = useState<{key: string, value: string}[]>(initialSpecs);
   
-  let initialSizes = [];
+  let initialSizes: string[] = [];
   try { if (initialData?.sizes) { initialSizes = JSON.parse(initialData.sizes); } } catch {}
   const [sizes, setSizes] = useState<string[]>(initialSizes);
   const [newSize, setNewSize] = useState("");
